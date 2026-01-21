@@ -13,10 +13,10 @@ port = None
 
 currentTerm = 0
 votedFor = None
-log = []           # [(term, command)]
+log = []          
 commitIndex = -1
 
-state = "Follower"  # Follower | Candidate | Leader
+state = "Follower"  
 lastHeartbeat = time.time()
 
 lock = threading.Lock()
@@ -54,7 +54,7 @@ class NodeHandler(BaseHTTPRequestHandler):
 
             self._send(200, {"term": currentTerm, "voteGranted": voteGranted})
 
-        # ----- AppendEntries (heartbeat + logs) -----
+        
         elif msg_type == "AppendEntries":
             term = data["term"]
             leader = data["leader"]
@@ -74,7 +74,6 @@ class NodeHandler(BaseHTTPRequestHandler):
 
             self._send(200, {"success": True})
 
-        # ----- Client command -----
         elif msg_type == "ClientCommand":
             if state != "Leader":
                 self._send(403, {"error": "Not leader"})
