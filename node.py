@@ -6,7 +6,7 @@ import random
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-# --------- RAFT STATE ----------
+
 node_id = None
 peers = []
 port = None
@@ -21,7 +21,7 @@ lastHeartbeat = time.time()
 
 lock = threading.Lock()
 
-# --------- HTTP HANDLER ----------
+
 class NodeHandler(BaseHTTPRequestHandler):
     def _send(self, code, data):
         self.send_response(code)
@@ -36,7 +36,7 @@ class NodeHandler(BaseHTTPRequestHandler):
         data = json.loads(self.rfile.read(length))
         msg_type = data["type"]
 
-        # ----- RequestVote -----
+     
         if msg_type == "RequestVote":
             term = data["term"]
             candidate = data["candidate"]
@@ -109,7 +109,6 @@ class NodeHandler(BaseHTTPRequestHandler):
             self._send(200, {"status": "OK"})
 
 
-# --------- BACKGROUND THREADS ----------
 def election_loop():
     global state, currentTerm, votedFor, lastHeartbeat
 
@@ -163,7 +162,7 @@ def election_loop():
                 except:
                     pass
             time.sleep(1)
-# --------- MAIN ----------
+
 def run():
     server = HTTPServer(("", port), NodeHandler)
     threading.Thread(target=election_loop, daemon=True).start()
