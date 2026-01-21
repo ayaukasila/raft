@@ -27,8 +27,10 @@ Open **three separate terminals**.
 ```bash
 python3 node.py --id A --port 8000 --peers 8001,8002
 
-### Start Node A
-```bash
+
+### Start Node B
+**```bash
+
 python3 node.py --id B --port 8001 --peers 8000,8002
 
 ### Start Node C
